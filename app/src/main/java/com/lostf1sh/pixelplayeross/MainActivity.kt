@@ -183,8 +183,6 @@ data class BottomNavItem(
 
 /** Top-level destinations shared by the bottom navigation bar and the navigation rail. */
 internal val MainNavItems: ImmutableList<BottomNavItem> = persistentListOf(
-    BottomNavItem(R.string.tab_home, R.drawable.rounded_home_24, R.drawable.home_24_rounded_filled, Screen.Home),
-    BottomNavItem(R.string.search, R.drawable.rounded_search_24, R.drawable.rounded_search_24, Screen.Search),
     BottomNavItem(R.string.tab_library, R.drawable.rounded_library_music_24, R.drawable.round_library_music_24, Screen.Library)
 )
 
@@ -738,23 +736,8 @@ class MainActivity : ComponentActivity() {
                 Screen.Updates.route
             )
         }
-        val shouldHideNavigationBar by remember(currentRoute, isSearchBarActive) {
-            derivedStateOf {
-                if (currentRoute == Screen.Search.route && isSearchBarActive) {
-                    true
-                } else {
-                    currentRoute?.let { route ->
-                        routesWithHiddenNavigationBar.any { hiddenRoute ->
-                            if (hiddenRoute.contains("{")) {
-                                route.startsWith(hiddenRoute.substringBefore("{"))
-                            } else {
-                                route == hiddenRoute
-                            }
-                        }
-                    } ?: false
-                }
-            }
-        }
+        // The app now uses Library as its single primary destination; no app bottom bar or rail.
+        val shouldHideNavigationBar = true
 
         val navBarStyle by playerViewModel.navBarStyle.collectAsStateWithLifecycle()
         val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
