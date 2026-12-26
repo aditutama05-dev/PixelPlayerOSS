@@ -90,9 +90,7 @@ fun AppNavigation(
     var startDestination by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
-        startDestination = userPreferencesRepository.launchTabFlow
-            .first()
-            .toRoute()
+        startDestination = Screen.Library.route
     }
 
     startDestination?.let { initialRoute ->
