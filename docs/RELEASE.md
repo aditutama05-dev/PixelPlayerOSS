@@ -48,21 +48,21 @@ keyAlias=...
 keyPassword=...
 ```
 
-`storeFile` is optional when the release keystore is available as `vz-pixelplay.jks` at the repository root. `storePassword`, `keyAlias`, and `keyPassword` are required for signing. If signing properties or the keystore file are missing, release builds are unsigned. CI workflows create temporary CI signing keys for artifacts; those are not official release keys.
+`storeFile` is optional when the release keystore is available as `vz-pixelplay.jks` at the repository root. `storePassword`, `keyAlias`, and `keyPassword` are required for signing. If signing properties or the keystore file are missing, release builds are unsigned. The public alpha workflow requires the stable `CI_KEYSTORE_B64` and `CI_KEYSTORE_PASSWORD` repository Actions secrets. It fails closed when either secret is missing; it never generates a random signing key. Keep the same keystore, alias (`pixelplayeross-ci-key`), and passwords for every release intended to update an existing installation. Never commit the keystore or its password.
 
 For F-Droid-compatible unsigned verification builds, pass `-Ppixelplayer.disableReleaseSigning=true` even when local signing files exist.
 
 ## Device Smoke Test
 
-Install the release candidate and verify:
+Install the universal release APK on a supported Android device and verify:
 
-1. First launch and setup complete.
-2. Local library scan finds music.
-3. Playback starts, pauses, resumes, skips, and survives backgrounding.
-4. Full player opens and closes smoothly.
-5. Widget controls still reach the playback service.
-6. Navidrome and Jellyfin login screens open.
-7. Backup export flow creates a file.
+1. First launch opens Library.
+2. Local library scan finds music without an account or network connection.
+3. Songs, albums, artists, folders, playlists, and favorites open correctly.
+4. Search and Library header actions work.
+5. Playback starts, pauses, resumes, skips, and survives backgrounding.
+6. Notification, lock-screen, Bluetooth, and headset controls still reach the playback service.
+7. Queue and playlist changes persist after restarting the app.
 
 ## In-App Updates
 
@@ -93,7 +93,8 @@ $ANDROID_HOME/cmdline-tools/latest/bin/retrace PixelPlayerOSS-<X.Y.Z>-alpha.<N>-
 2. Create a tag: `git tag v<APP_VERSION_NAME>`.
 3. Push the tag: `git push origin v<APP_VERSION_NAME>`.
 4. Create a GitHub release from the tag.
-5. Attach APK artifacts and paste the changelog section.
+5. Attach `PixelPlayer-Android-universal.apk` first as the recommended download, retain the two ABI-specific updater assets, and attach the mapping archive.
+6. Paste the changelog section.
 
 ## F-Droid Metadata
 
