@@ -305,30 +305,12 @@ private fun DrawerContent(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        if (SidebarShortcutKeys.HOME in enabledShortcuts) {
-            DrawerItem(
-                icon = rememberVectorPainter(Icons.Rounded.Home),
-                label = shortcutLabel(SidebarShortcutKeys.HOME),
-                selected = selectedRoute == DrawerDestination.Home.route,
-                onClick = { onDestinationSelected(DrawerDestination.Home) }
-            )
-        }
-
         if (SidebarShortcutKeys.STATS in enabledShortcuts) {
             DrawerItem(
                 icon = rememberVectorPainter(Icons.Rounded.BarChart),
                 label = shortcutLabel(SidebarShortcutKeys.STATS),
                 selected = selectedRoute == DrawerDestination.Stats.route,
                 onClick = { onDestinationSelected(DrawerDestination.Stats) }
-            )
-        }
-
-        if (SidebarShortcutKeys.EQUALIZER in enabledShortcuts) {
-            DrawerItem(
-                icon = rememberVectorPainter(Icons.Rounded.GraphicEq),
-                label = shortcutLabel(SidebarShortcutKeys.EQUALIZER),
-                selected = selectedRoute == DrawerDestination.Equalizer.route,
-                onClick = { onDestinationSelected(DrawerDestination.Equalizer) }
             )
         }
 
