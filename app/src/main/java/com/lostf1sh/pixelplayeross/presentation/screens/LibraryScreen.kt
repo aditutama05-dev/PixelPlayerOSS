@@ -59,11 +59,14 @@ import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material.icons.rounded.Deselect
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -365,6 +368,7 @@ fun LibraryScreen(
     val scope = rememberCoroutineScope()
     val syncManager = playerViewModel.syncManager
     var isRefreshing by remember { mutableStateOf(false) }
+    var showLibraryMoreMenu by remember { mutableStateOf(false) }
     val isFetchingChanges by syncManager.isFetchingChanges
         .collectAsStateWithLifecycle(initialValue = false)
     val isSyncing by syncManager.isSyncing
@@ -881,29 +885,54 @@ fun LibraryScreen(
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                             ),
-                            onClick = {
-                                navController.navigateSafely(Screen.AudioBookmarks.route)
-                            }
+                            onClick = { navController.navigateSafely(Screen.Search.route) }
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Bookmark,
-                                contentDescription = stringResource(R.string.audio_bookmarks_cd_open)
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = "Search"
                             )
                         }
                         FilledIconButton(
-                            modifier = Modifier.padding(end = 14.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                             ),
-                            onClick = {
-                                navController.navigateSafely(Screen.Settings.route)
-                            }
+                            onClick = { navController.navigateSafely(Screen.Settings.route) }
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.rounded_settings_24),
                                 contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
                             )
+                        }
+                        Box {
+                            FilledIconButton(
+                                modifier = Modifier.padding(end = 14.dp),
+                                colors = IconButtonDefaults.filledIconButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                ),
+                                onClick = { showLibraryMoreMenu = true }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.MoreVert,
+                                    contentDescription = "More options"
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = showLibraryMoreMenu,
+                                onDismissRequest = { showLibraryMoreMenu = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.audio_bookmarks_title)) },
+                                    leadingIcon = {
+                                        Icon(Icons.Rounded.Bookmark, contentDescription = null)
+                                    },
+                                    onClick = {
+                                        showLibraryMoreMenu = false
+                                        navController.navigateSafely(Screen.AudioBookmarks.route)
+                                    }
+                                )
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
