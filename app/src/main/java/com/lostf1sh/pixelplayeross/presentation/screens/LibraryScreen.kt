@@ -1369,80 +1369,7 @@ fun LibraryScreen(
                                 onViewToggleChange = { isChecked ->
                                     playerViewModel.setFoldersPlaylistView(isChecked)
                                 },
-                                viewToggleContent = if (isAlbumTab) {
-                                    {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth().height(48.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            val isList = playerUiState.isAlbumsListView
-                                            val primaryColor = MaterialTheme.colorScheme.tertiaryContainer
-                                            val onPrimaryColor = MaterialTheme.colorScheme.onTertiaryContainer
-                                            val surfaceColor = MaterialTheme.colorScheme.surfaceVariant
-                                            val onSurfaceColor = MaterialTheme.colorScheme.onSurfaceVariant
-
-                                            ToggleSegmentButton(
-                                                modifier = Modifier.weight(1f),
-                                                active = !isList,
-                                                activeColor = MaterialTheme.colorScheme.primary,
-                                                inactiveColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                activeContentColor = MaterialTheme.colorScheme.onPrimary,
-                                                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                activeCornerRadius = 32.dp,
-                                                onClick = { playerViewModel.setAlbumsListView(false) },
-                                                text = stringResource(R.string.presentation_batch_d_view_grid),
-                                                imageVector = Icons.Rounded.ViewModule
-                                            )
-
-                                            ToggleSegmentButton(
-                                                modifier = Modifier.weight(1f),
-                                                active = isList,
-                                                activeColor = MaterialTheme.colorScheme.primary,
-                                                inactiveColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                activeContentColor = MaterialTheme.colorScheme.onPrimary,
-                                                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                activeCornerRadius = 32.dp,
-                                                onClick = { playerViewModel.setAlbumsListView(true) },
-                                                text = stringResource(R.string.presentation_batch_d_view_list),
-                                                imageVector = Icons.AutoMirrored.Rounded.ViewList
-                                            )
-                                        }
-                                    }
-                                } else if (isGenresTab) {
-                                    {
-                                        val isGenreGridView by playerViewModel.isGenreGridView.collectAsStateWithLifecycle()
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth().height(48.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            ToggleSegmentButton(
-                                                modifier = Modifier.weight(1f),
-                                                active = isGenreGridView,
-                                                activeColor = MaterialTheme.colorScheme.primary,
-                                                inactiveColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                activeContentColor = MaterialTheme.colorScheme.onPrimary,
-                                                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                activeCornerRadius = 32.dp,
-                                                onClick = { playerViewModel.setGenreGridView(true) },
-                                                text = stringResource(R.string.presentation_batch_d_view_grid),
-                                                imageVector = Icons.Rounded.ViewModule
-                                            )
-
-                                            ToggleSegmentButton(
-                                                modifier = Modifier.weight(1f),
-                                                active = !isGenreGridView,
-                                                activeColor = MaterialTheme.colorScheme.primary,
-                                                inactiveColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                activeContentColor = MaterialTheme.colorScheme.onPrimary,
-                                                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                activeCornerRadius = 32.dp,
-                                                onClick = { playerViewModel.setGenreGridView(false) },
-                                                text = stringResource(R.string.presentation_batch_d_view_list),
-                                                imageVector = Icons.AutoMirrored.Rounded.ViewList
-                                            )
-                                        }
-                                    }
-                                } else null,
+                                viewToggleContent = null,
                                 sourceToggleContent = if (isFoldersTab && ENABLE_FOLDERS_SOURCE_TOGGLE) {
                                     {
                                         Row(
@@ -1490,47 +1417,6 @@ fun LibraryScreen(
                                     }
                                 } else null,
                                 extraContent = {
-                                    if (currentTabId == LibraryTabId.PLAYLISTS || (isFoldersTab && playerUiState.isFoldersPlaylistView)) {
-                                        Text(
-                                            text = stringResource(R.string.presentation_batch_d_view_section_layout),
-                                            style = MaterialTheme.typography.headlineSmall,
-                                            fontFamily = com.lostf1sh.pixelplayeross.ui.theme.RoundedSans,
-                                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                            modifier = Modifier.padding(start = 2.dp, bottom = 8.dp)
-                                        )
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(48.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            val isGrid = playerUiState.isPlaylistsGridView
-                                            ToggleSegmentButton(
-                                                modifier = Modifier.weight(1f),
-                                                active = !isGrid,
-                                                activeColor = MaterialTheme.colorScheme.primary,
-                                                inactiveColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                activeContentColor = MaterialTheme.colorScheme.onPrimary,
-                                                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                activeCornerRadius = 32.dp,
-                                                onClick = { playerViewModel.setPlaylistsGridView(false) },
-                                                text = stringResource(R.string.presentation_batch_d_view_list),
-                                                imageVector = Icons.AutoMirrored.Rounded.ViewList
-                                            )
-                                            ToggleSegmentButton(
-                                                modifier = Modifier.weight(1f),
-                                                active = isGrid,
-                                                activeColor = MaterialTheme.colorScheme.primary,
-                                                inactiveColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                activeContentColor = MaterialTheme.colorScheme.onPrimary,
-                                                inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                activeCornerRadius = 32.dp,
-                                                onClick = { playerViewModel.setPlaylistsGridView(true) },
-                                                text = stringResource(R.string.presentation_batch_d_view_grid),
-                                                imageVector = Icons.Rounded.ViewModule
-                                            )
-                                        }
-                                    }
                                     // Genres span every source, so "cloud only" would not change that tab.
                                     if (!isFoldersTab && !isGenresTab) {
                                         Spacer(modifier = Modifier.height(12.dp))
