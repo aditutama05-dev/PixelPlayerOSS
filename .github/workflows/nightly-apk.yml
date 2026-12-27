@@ -95,29 +95,24 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.2.0
 
-      # The shared CI keystore lives in the CI_KEYSTORE_B64 + CI_KEYSTORE_PASSWORD
-      # repo secrets so every workflow signs with the same stable key and builds
-      # install over each other. Without the secrets we fall back to a throwaway
-      # keystore with a random one-off password (signature varies per run).
-      - name: Set up CI keystore
+      # Nightly APKs must use the same stable signing key as public alpha releases.
+      # Refuse to produce installable APKs with a one-off key when secrets are missing.
+      - name: Require stable CI keystore
         env:
           CI_KEYSTORE_B64: ${{ secrets.CI_KEYSTORE_B64 }}
           CI_KEYSTORE_PASSWORD: ${{ secrets.CI_KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$CI_KEYSTORE_B64" ] && [ -n "$CI_KEYSTORE_PASSWORD" ]; then
-            KEYSTORE_PASSWORD="$CI_KEYSTORE_PASSWORD"
-            printf '%s' "$CI_KEYSTORE_B64" | base64 -d > pixelplayeross-ci.jks
-          else
-            KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
-            keytool -genkey -v -keystore pixelplayeross-ci.jks -alias pixelplayeross-ci-key -keyalg RSA -keysize 4096 -validity 10000 \
-              -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
-              -dname "CN=PixelPlayerOSS CI Throwaway, OU=Dev, O=PixelPlayerOSS, L=World, S=World, C=US"
+          if [ -z "$CI_KEYSTORE_B64" ] || [ -z "$CI_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Set CI_KEYSTORE_B64 and CI_KEYSTORE_PASSWORD before building installable nightly APKs."
+            exit 1
           fi
+          printf '%s' "$CI_KEYSTORE_B64" | base64 -d > pixelplayeross-ci.jks
+          keytool -list -keystore pixelplayeross-ci.jks -storepass "$CI_KEYSTORE_PASSWORD" >/dev/null
           {
             echo "storeFile=pixelplayeross-ci.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "storePassword=$CI_KEYSTORE_PASSWORD"
             echo "keyAlias=pixelplayeross-ci-key"
-            echo "keyPassword=$KEYSTORE_PASSWORD"
+            echo "keyPassword=$CI_KEYSTORE_PASSWORD"
           } > keystore.properties
 
       - name: Build Phone nightly release APKs
