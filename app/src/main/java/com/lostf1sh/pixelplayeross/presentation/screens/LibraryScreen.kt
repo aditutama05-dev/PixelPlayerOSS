@@ -1621,7 +1621,7 @@ fun LibraryScreen(
                                             isLoading = isLoading,
                                             playerViewModel = playerViewModel,
                                             bottomBarHeight = bottomBarHeightDp,
-                                            isListView = playerUiState.isAlbumsListView,
+                                            isListView = true,
                                             currentAlbumSortOption = playerUiState.currentAlbumSortOption,
                                             onAlbumClick = stableOnAlbumClick,
                                             isRefreshing = isRefreshing,
@@ -1676,7 +1676,7 @@ fun LibraryScreen(
                                             onPlaylistLongPress = onPlaylistLongPress,
                                             onPlaylistSelectionToggle = onPlaylistSelectionToggle,
                                             onPlaylistOptionsClick = { showPlaylistMultiSelectionSheet = true },
-                                            isGridView = playerUiState.isPlaylistsGridView
+                                            isGridView = false
                                         )
                                     }
 
@@ -1739,7 +1739,7 @@ fun LibraryScreen(
                                             },
                                             onMoreOptionsClick = stableOnMoreOptionsClick,
                                             isPlaylistView = playerUiState.isFoldersPlaylistView,
-                                            isPlaylistGridView = playerUiState.isPlaylistsGridView,
+                                            isPlaylistGridView = false,
                                             currentSortOption = playerUiState.currentFolderSortOption,
                                             songSortOption = playerUiState.currentFolderSongSortOption,
                                             isRefreshing = isRefreshing,
