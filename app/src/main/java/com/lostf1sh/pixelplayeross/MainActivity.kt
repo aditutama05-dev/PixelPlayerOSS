@@ -931,7 +931,6 @@ class MainActivity : ComponentActivity() {
                             playerViewModel = playerViewModel,
                             navController = navController,
                             paddingValues = innerPadding,
-                            userPreferencesRepository = userPreferencesRepository,
                             onSearchBarActiveChange = { isSearchBarActive = it },
                             onOpenSidebar = {
                                 scope.launch {
