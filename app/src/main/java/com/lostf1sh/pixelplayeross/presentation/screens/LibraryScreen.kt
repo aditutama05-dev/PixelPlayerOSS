@@ -1387,12 +1387,6 @@ fun LibraryScreen(
                                         }
                                     }
                                 } else null,
-                                extraContent = {
-                                    // Genres span every source, so "cloud only" would not change that tab.
-                                    if (!isFoldersTab && !isGenresTab) {
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                    }
-                                }
                             )
                         }
 
