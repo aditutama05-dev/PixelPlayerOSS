@@ -102,20 +102,22 @@ class ListenBrainzRepository @Inject constructor(
         }
     }
 
-    fun hasToken(): Boolean = cachedToken != null
+    fun hasToken(): Boolean = false
 
     /**
      * True when a token is stored and not known to be invalid. Gate outbound requests on this;
      * [hasToken] alone only decides whether listens should still be collected into the queue.
      */
-    fun isAuthorized(): Boolean = cachedToken != null && !_accountState.value.needsReauth
+    fun isAuthorized(): Boolean = false
 
     /**
      * Inserts under the same lock [disconnect] takes, so a listen admitted before a disconnect
      * can never land in the queue after consent was revoked. Returns false when disconnected.
      */
     suspend fun enqueueListen(listen: ListenBrainzPendingListenEntity): Boolean {
-        return queueMutex.withLock {
+        // Offline-player builds never collect or submit listening activity.
+        return false
+        /*return queueMutex.withLock {
             if (cachedToken == null) return@withLock false
             listenBrainzDao.insert(listen)
             val overflow = listenBrainzDao.count() - MAX_QUEUE_SIZE
@@ -124,7 +126,7 @@ class ListenBrainzRepository @Inject constructor(
                 Timber.w("ListenBrainz queue capped at %d, dropped %d oldest listens", MAX_QUEUE_SIZE, overflow)
             }
             true
-        }
+        }*/
     }
 
     /**
@@ -134,7 +136,8 @@ class ListenBrainzRepository @Inject constructor(
      * server (self-hosted ListenBrainz, Maloja, …). Returns the user name on success.
      */
     suspend fun connect(token: String, serverUrl: String? = null): Result<String> {
-        val trimmed = token.trim()
+        return Result.failure(IllegalStateException("Online scrobbling is disabled in this offline build"))
+        /*val trimmed = token.trim()
         if (trimmed.isEmpty()) return Result.failure(IllegalArgumentException("Empty token"))
 
         val trimmedUrl = serverUrl?.trim().orEmpty()
@@ -182,7 +185,7 @@ class ListenBrainzRepository @Inject constructor(
             Timber.e(e, "$TAG: Token validation failed")
             endpoint.setCustom(previousBase)
             Result.failure(e)
-        }
+        }*/
     }
 
     /** Clears the account and drops any queued listens — disconnecting revokes consent. */
@@ -207,7 +210,8 @@ class ListenBrainzRepository @Inject constructor(
      * hides the stats instead of surfacing an error.
      */
     suspend fun fetchProfileStats(): ListenBrainzProfileStats? {
-        val token = cachedToken ?: return null
+        return null
+        /*val token = cachedToken ?: return null
         val userName = _accountState.value.userName?.takeIf { it.isNotBlank() } ?: return null
         val auth = authHeader(token)
         val listenCount = runCatching {
@@ -219,16 +223,18 @@ class ListenBrainzRepository @Inject constructor(
             playingNowAvailable = playingNowResponse?.isSuccessful == true,
             nowPlaying = playingNowResponse?.takeIf { it.isSuccessful }
                 ?.body()?.payload?.listens?.firstOrNull()?.trackMetadata
-        )
+        )*/
     }
 
     suspend fun submitListens(listens: List<ListenBrainzPendingListenEntity>): ListenBrainzSubmitResult {
-        val token = cachedToken ?: return ListenBrainzSubmitResult.AuthFailed
+        return ListenBrainzSubmitResult.AuthFailed
+        /*val token = cachedToken ?: return ListenBrainzSubmitResult.AuthFailed
         val submission = ListenBrainzSubmission(
             listenType = ListenBrainzSubmission.TYPE_IMPORT,
             payload = listens.map { it.toListen() }
         )
         return submit(token, submission)
+        */
     }
 
     suspend fun submitPlayingNow(
@@ -238,7 +244,8 @@ class ListenBrainzRepository @Inject constructor(
         durationMs: Long?,
         recordingMbid: String?
     ): ListenBrainzSubmitResult {
-        val token = cachedToken ?: return ListenBrainzSubmitResult.AuthFailed
+        return ListenBrainzSubmitResult.AuthFailed
+        /*val token = cachedToken ?: return ListenBrainzSubmitResult.AuthFailed
         val submission = ListenBrainzSubmission(
             listenType = ListenBrainzSubmission.TYPE_PLAYING_NOW,
             payload = listOf(
@@ -248,6 +255,7 @@ class ListenBrainzRepository @Inject constructor(
             )
         )
         return submit(token, submission)
+        */
     }
 
     private suspend fun submit(token: String, submission: ListenBrainzSubmission): ListenBrainzSubmitResult {
@@ -282,6 +290,7 @@ class ListenBrainzRepository @Inject constructor(
     }
 
     fun scheduleFlush() {
+        return
         workManager.enqueueUniqueWork(
             ScrobbleFlushWorker.WORK_NAME,
             ExistingWorkPolicy.KEEP,
@@ -291,6 +300,7 @@ class ListenBrainzRepository @Inject constructor(
 
     /** Chains the next flush attempt no earlier than a server-directed retry window. */
     fun scheduleFlushAfter(delaySeconds: Long) {
+        return
         workManager.enqueueUniqueWork(
             ScrobbleFlushWorker.WORK_NAME,
             ExistingWorkPolicy.APPEND_OR_REPLACE,
