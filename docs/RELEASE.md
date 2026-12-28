@@ -48,7 +48,7 @@ keyAlias=...
 keyPassword=...
 ```
 
-`storeFile` is optional when the release keystore is available as `vz-pixelplay.jks` at the repository root. `storePassword`, `keyAlias`, and `keyPassword` are required for signing. If signing properties or the keystore file are missing, release builds are unsigned. The public alpha workflow requires the stable `CI_KEYSTORE_B64` and `CI_KEYSTORE_PASSWORD` repository Actions secrets. It fails closed when either secret is missing; it never generates a random signing key. Keep the same keystore, alias (`pixelplayeross-ci-key`), and passwords for every release intended to update an existing installation. Never commit the keystore or its password.
+`storeFile` is optional when the release keystore is available as `vz-pixelplay.jks` at the repository root. `storePassword`, `keyAlias`, and `keyPassword` are required for signing. If signing properties or the keystore file are missing, release builds are unsigned. The public alpha and nightly workflows require the same stable `CI_KEYSTORE_B64` and `CI_KEYSTORE_PASSWORD` repository Actions secrets. They fail closed when either secret is missing; they never generate a random signing key for installable builds. Keep the same keystore, alias (`pixelplayeross-ci-key`), and passwords for every release intended to update an existing installation. Never commit the keystore or its password.
 
 For F-Droid-compatible unsigned verification builds, pass `-Ppixelplayer.disableReleaseSigning=true` even when local signing files exist.
 
