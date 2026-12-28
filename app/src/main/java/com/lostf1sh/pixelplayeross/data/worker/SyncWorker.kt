@@ -503,16 +503,9 @@ constructor(
                     val allSongIds = musicDao.getAllSongIds().toSet()
                     AlbumArtCacheManager.cleanOrphanedCacheFiles(applicationContext, allSongIds)
 
-                    if (cloudSyncCoordinator.needsActiveCloudSync) {
-                        setProgress(
-                            workDataOf(
-                                PROGRESS_PHASE to SyncProgress.SyncPhase.SYNCING_CLOUD.ordinal
-                            )
-                        )
-                    }
-
-                    cloudSyncCoordinator.syncUnifiedCloudLibraries()
-
+                    // The offline-first player only scans MediaStore. Keep the legacy
+                    // cloud coordinator injected for source compatibility, but never start
+                    // Navidrome or Jellyfin network synchronization from library scans.
                     val finalTotalSongs = musicDao.getSongCount().first()
 
                     AdvancedPerformanceDiagnostics.recordEventIfEnabled(
