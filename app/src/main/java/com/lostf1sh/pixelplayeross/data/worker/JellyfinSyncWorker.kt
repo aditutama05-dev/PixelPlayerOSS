@@ -19,6 +19,8 @@ class JellyfinSyncWorker @AssistedInject constructor(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
+        // Existing scheduled jobs from older installs must not contact remote servers.
+        return Result.success()
         Timber.d("JellyfinSyncWorker: Starting full sync")
 
         return try {
