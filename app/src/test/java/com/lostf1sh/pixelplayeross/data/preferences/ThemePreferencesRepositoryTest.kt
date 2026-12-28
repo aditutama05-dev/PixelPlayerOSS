@@ -12,6 +12,25 @@ import java.nio.file.Files
 class ThemePreferencesRepositoryTest {
 
     @Test
+    fun `app theme defaults to dark and can still be changed`() = runTest {
+        val tempDir = Files.createTempDirectory("app-theme-mode-test")
+        try {
+            val repository = ThemePreferencesRepository(
+                dataStore = PreferenceDataStoreFactory.create(
+                    scope = backgroundScope,
+                    produceFile = { tempDir.resolve("settings.preferences_pb").toFile() }
+                )
+            )
+
+            assertEquals(AppThemeMode.DARK, repository.appThemeModeFlow.first())
+            repository.setAppThemeMode(AppThemeMode.LIGHT)
+            assertEquals(AppThemeMode.LIGHT, repository.appThemeModeFlow.first())
+        } finally {
+            tempDir.toFile().deleteRecursively()
+        }
+    }
+
+    @Test
     fun `interface preferences default to the bundled font at system scale and change independently`() = runTest {
         val tempDir = Files.createTempDirectory("interface-appearance-test")
         try {
