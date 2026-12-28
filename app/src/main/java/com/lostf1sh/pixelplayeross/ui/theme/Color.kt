@@ -2,14 +2,14 @@ package com.lostf1sh.pixelplayeross.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val PixelPlayerPurpleDark = Color(0xFF1E1234)
-val PixelPlayerPurplePrimary = Color(0xFFAB47BC)
+val PixelPlayerPurpleDark = Color(0xFF12141A)
+val PixelPlayerPurplePrimary = Color(0xFFA78BFA)
 val PixelPlayerPink = Color(0xFFF06292)
 val PixelPlayerOrange = Color(0xFFFF8A65)
-val PixelPlayerLightPurple = Color(0xFFE1BEE7)
+val PixelPlayerLightPurple = Color(0xFFF1F0F5)
 val PixelPlayerWhite = Color(0xFFFFFFFF)
 val PixelPlayerBlack = Color(0xFF000000)
-val PixelPlayerSurface = Color(0xFF2A1F40)
+val PixelPlayerSurface = Color(0xFF1C2029)
 
 val LightBackground = Color(0xFFF7F2FF)
 val LightSurface = Color(0xFFFBF8FF)
