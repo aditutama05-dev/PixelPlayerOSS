@@ -19,6 +19,8 @@ class NavidromeSyncWorker @AssistedInject constructor(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
+        // Existing scheduled jobs from older installs must not contact remote servers.
+        return Result.success()
         val syncType = inputData.getString(KEY_SYNC_TYPE) ?: SYNC_TYPE_ALL
         val playlistId = inputData.getString(KEY_PLAYLIST_ID)
 
