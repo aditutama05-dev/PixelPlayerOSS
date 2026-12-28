@@ -130,8 +130,8 @@ jobs:
             echo
             echo "Version \`${{ steps.version.outputs.name }}\` built from \`${{ steps.version.outputs.short-sha }}\`."
             echo
-            echo "Download it from the [run artifacts](${{ steps.upload.outputs.artifact-url }}), unzip, and install"
-            echo "the \`arm64-v8a\` APK on any phone from the last several years (\`armeabi-v7a\` for older 32-bit devices)."
+            echo "Download the [run artifacts](${{ steps.upload.outputs.artifact-url }}) and install \`PixelPlayer-Android-universal.apk\` first."
+            echo "ABI-specific APKs are included only for compatibility testing."
             echo
             echo "Artifacts expire after 14 days. Builds from forks are signed with a throwaway key, so"
             echo "uninstall the existing app first if the installer complains about the signature."
