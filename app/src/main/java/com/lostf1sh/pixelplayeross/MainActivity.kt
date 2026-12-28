@@ -702,39 +702,6 @@ class MainActivity : ComponentActivity() {
         val useNavigationRail =
             windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
 
-        val routesWithHiddenNavigationBar = remember {
-            setOf(
-                Screen.Settings.route,
-                Screen.Accounts.route,
-                Screen.PlaylistDetail.route,
-                Screen.DailyMixScreen.route,
-                Screen.RecentlyPlayed.route,
-                Screen.GenreDetail.route,
-                Screen.AlbumDetail.route,
-                Screen.ArtistDetail.route,
-                Screen.DJSpace.route,
-                Screen.NavBarCrRad.route,
-                Screen.About.route,
-                Screen.Licenses.route,
-                Screen.Stats.route,
-                Screen.Recap.route,
-                Screen.EditTransition.route,
-                Screen.Experimental.route,
-                Screen.LyricsSettings.route,
-                Screen.ArtistSettings.route,
-                Screen.SettingsCategory.route,
-                Screen.DelimiterConfig.route,
-                Screen.PaletteStyle.route,
-                Screen.RecentlyPlayed.route,
-                Screen.DeviceCapabilities.route,
-                Screen.EasterEgg.route,
-                Screen.WordDelimiterConfig.route,
-                Screen.ExcludedDirectories.route,
-                Screen.AudioBookmarks.route,
-                Screen.AudioBookmarkFolder.route,
-                Screen.Updates.route
-            )
-        }
         // The app now uses Library as its single primary destination; no app bottom bar or rail.
         val shouldHideNavigationBar = true
 
