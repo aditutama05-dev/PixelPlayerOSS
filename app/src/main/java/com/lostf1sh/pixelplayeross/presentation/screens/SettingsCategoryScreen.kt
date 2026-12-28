@@ -172,7 +172,6 @@ import com.lostf1sh.pixelplayeross.data.preferences.AppLanguage
 import com.lostf1sh.pixelplayeross.data.preferences.AppThemeMode
 import com.lostf1sh.pixelplayeross.data.preferences.CollagePattern
 import com.lostf1sh.pixelplayeross.data.preferences.CarouselStyle
-import com.lostf1sh.pixelplayeross.data.preferences.LaunchTab
 import com.lostf1sh.pixelplayeross.data.preferences.LibraryNavigationMode
 import com.lostf1sh.pixelplayeross.data.preferences.NavBarStyle
 import com.lostf1sh.pixelplayeross.data.preferences.PreviousButtonBehavior
@@ -927,19 +926,6 @@ fun SettingsCategoryScreen(
                                 addBottomSpace = false
                             ) {
                                 ThemeSelectorItem(
-                                    label = stringResource(R.string.setcat_default_tab_label),
-                                    description = stringResource(R.string.setcat_default_tab_desc),
-                                    options = mapOf(
-                                        LaunchTab.HOME to stringResource(R.string.tab_home),
-                                        LaunchTab.SEARCH to stringResource(R.string.search),
-                                        LaunchTab.LIBRARY to stringResource(R.string.tab_library),
-                                    ),
-                                    selectedKey = uiState.launchTab,
-                                    onSelectionChanged = { settingsViewModel.setLaunchTab(it) },
-                                    leadingIcon = { Icon(painterResource(R.drawable.tab_24), null, tint = MaterialTheme.colorScheme.secondary) },
-                                    modifier = Modifier.settingHighlight("item_appearance_default_tab", highlightKey)
-                                )
-                                ThemeSelectorItem(
                                     label = stringResource(R.string.setcat_library_navigation_label),
                                     description = stringResource(R.string.setcat_library_navigation_desc),
                                     options = mapOf(
@@ -1407,8 +1393,6 @@ fun SettingsCategoryScreen(
                                     onClick = { navController.navigateSafely(Screen.Updates.route) }
                                 )
                             }
-                        }
-                        SettingsCategory.EQUALIZER -> {
                         }
                         SettingsCategory.DEVICE_CAPABILITIES -> {
                         }
