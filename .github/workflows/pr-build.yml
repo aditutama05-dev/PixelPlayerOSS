@@ -81,6 +81,21 @@ jobs:
             echo "keyPassword=$KEYSTORE_PASSWORD"
           } > keystore.properties
 
+      - name: Build PR universal APK
+        run: >
+          ./gradlew :app:assembleRelease
+          -Ppixelplayer.enableAbiSplits=false
+          -PAPP_VERSION_NAME=${{ steps.version.outputs.name }}
+
+      - name: Verify PR universal APK
+        run: |
+          BUILD_TOOLS_VERSION="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          apk="app/build/outputs/apk/release/app-release.apk"
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/aapt2" dump badging "$apk" >/dev/null
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner" verify --verbose "$apk"
+          mkdir -p pr-apks
+          cp "$apk" "pr-apks/PixelPlayer-Android-universal.apk"
+
       - name: Build PR release APKs
         run: >
           ./gradlew :app:assembleRelease
