@@ -281,7 +281,6 @@ import com.lostf1sh.pixelplayeross.presentation.components.rememberModalSheetSta
 val ListExtraBottomGap = 30.dp
 val PlayerSheetCollapsedCornerRadius = 32.dp
 private const val ENABLE_FOLDERS_SOURCE_TOGGLE = true
-private const val ENABLE_FOLDERS_STORAGE_FILTER = false
 
 /** This offline-first Library only displays music stored on the device. */
 private fun LibraryTabId.hasStorageFilterButton(): Boolean = false
