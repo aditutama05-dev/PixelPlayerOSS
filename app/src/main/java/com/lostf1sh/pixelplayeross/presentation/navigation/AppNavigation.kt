@@ -31,8 +31,6 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.lostf1sh.pixelplayeross.data.preferences.LaunchTab
-import com.lostf1sh.pixelplayeross.data.preferences.UserPreferencesRepository
 import com.lostf1sh.pixelplayeross.presentation.screens.AlbumDetailScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.AudioBookmarkFolderScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.AudioBookmarksScreen
@@ -63,7 +61,6 @@ import com.lostf1sh.pixelplayeross.presentation.screens.StatsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.DuplicateSongsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.SettingsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.SettingsCategoryScreen
-import com.lostf1sh.pixelplayeross.presentation.screens.EqualizerScreen
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.PlayerViewModel
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.PlaylistViewModel
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.RecapViewModel
@@ -83,16 +80,13 @@ fun AppNavigation(
     playerViewModel: PlayerViewModel,
     navController: NavHostController,
     paddingValues: PaddingValues,
-    userPreferencesRepository: UserPreferencesRepository,
     onSearchBarActiveChange: (Boolean) -> Unit,
     onOpenSidebar: () -> Unit
 ) {
     var startDestination by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
-        startDestination = userPreferencesRepository.launchTabFlow
-            .first()
-            .toRoute()
+        startDestination = Screen.Library.route
     }
 
     startDestination?.let { initialRoute ->
@@ -629,21 +623,6 @@ fun AppNavigation(
                 }
             }
             composable(
-                route = Screen.Equalizer.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
-                    EqualizerScreen(
-                        navController = navController,
-                        playerViewModel = playerViewModel
-                    )
-                }
-            }
-            composable(
                 route = Screen.DeviceCapabilities.route,
                 arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
                 enterTransition = { enterTransition() },
@@ -745,12 +724,6 @@ fun AppNavigation(
             }
         }
     }
-}
-
-private fun String.toRoute(): String = when (this) {
-    LaunchTab.SEARCH -> Screen.Search.route
-    LaunchTab.LIBRARY -> Screen.Library.route
-    else -> Screen.Home.route
 }
 
 private enum class MainRootDirection {

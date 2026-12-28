@@ -72,9 +72,7 @@ import kotlinx.coroutines.launch
 private val PredictiveBackMaxOffset = 16.dp
 
 sealed class DrawerDestination(val route: String) {
-    object Home : DrawerDestination("home")
     object Stats : DrawerDestination("stats")
-    object Equalizer : DrawerDestination("equalizer")
     object Bookmarks : DrawerDestination("audio_bookmarks")
     object Settings : DrawerDestination("settings")
 }
@@ -241,9 +239,7 @@ private fun DrawerItem(
 
 @Composable
 private fun shortcutLabel(key: String): String = when (key) {
-    SidebarShortcutKeys.HOME -> stringResource(R.string.tab_home)
     SidebarShortcutKeys.STATS -> stringResource(R.string.presentation_batch_g_stats_title)
-    SidebarShortcutKeys.EQUALIZER -> stringResource(R.string.settings_category_equalizer_title)
     SidebarShortcutKeys.AUDIO_BOOKMARKS -> stringResource(R.string.audio_bookmarks_title)
     else -> key
 }
@@ -305,30 +301,12 @@ private fun DrawerContent(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        if (SidebarShortcutKeys.HOME in enabledShortcuts) {
-            DrawerItem(
-                icon = rememberVectorPainter(Icons.Rounded.Home),
-                label = shortcutLabel(SidebarShortcutKeys.HOME),
-                selected = selectedRoute == DrawerDestination.Home.route,
-                onClick = { onDestinationSelected(DrawerDestination.Home) }
-            )
-        }
-
         if (SidebarShortcutKeys.STATS in enabledShortcuts) {
             DrawerItem(
                 icon = rememberVectorPainter(Icons.Rounded.BarChart),
                 label = shortcutLabel(SidebarShortcutKeys.STATS),
                 selected = selectedRoute == DrawerDestination.Stats.route,
                 onClick = { onDestinationSelected(DrawerDestination.Stats) }
-            )
-        }
-
-        if (SidebarShortcutKeys.EQUALIZER in enabledShortcuts) {
-            DrawerItem(
-                icon = rememberVectorPainter(Icons.Rounded.GraphicEq),
-                label = shortcutLabel(SidebarShortcutKeys.EQUALIZER),
-                selected = selectedRoute == DrawerDestination.Equalizer.route,
-                onClick = { onDestinationSelected(DrawerDestination.Equalizer) }
             )
         }
 

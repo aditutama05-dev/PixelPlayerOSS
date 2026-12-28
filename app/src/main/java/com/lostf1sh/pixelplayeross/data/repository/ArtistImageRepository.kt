@@ -49,6 +49,7 @@ class ArtistImageRepository @Inject constructor(
 ) {
     companion object {
         private const val TAG = "ArtistImageRepository"
+        private const val REMOTE_ARTIST_IMAGES_ENABLED = false
         private const val CACHE_SIZE = 100
         // Path/miss records are tiny; keep large artist lists from repeating disk discovery
         // whenever a single Deezer URL update causes the library to emit again.
@@ -100,7 +101,7 @@ class ArtistImageRepository @Inject constructor(
     suspend fun getArtistImageUrl(artistName: String, artistId: Long): String? {
         if (artistName.isBlank()) return null
         getFolderArtistImageUrl(artistId, artistName)?.let { return it }
-        if (!userPreferencesRepository.externalArtistImagesEnabledFlow.first()) return null
+        if (!REMOTE_ARTIST_IMAGES_ENABLED || !userPreferencesRepository.externalArtistImagesEnabledFlow.first()) return null
 
         val normalizedName = artistName.trim().lowercase()
 
@@ -137,7 +138,7 @@ class ArtistImageRepository @Inject constructor(
      * Useful for batch loading when displaying artist lists.
      */
     suspend fun prefetchArtistImages(artists: List<Pair<Long, String>>) = withContext(Dispatchers.IO) {
-        if (!userPreferencesRepository.externalArtistImagesEnabledFlow.first()) return@withContext
+        if (!REMOTE_ARTIST_IMAGES_ENABLED || !userPreferencesRepository.externalArtistImagesEnabledFlow.first()) return@withContext
 
         artists.chunked(PREFETCH_CONCURRENCY * 4).forEach { chunk ->
             chunk.map { (artistId, artistName) ->

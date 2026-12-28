@@ -27,7 +27,7 @@ class ThemePreferencesRepository @Inject constructor(
     }
 
     val appThemeModeFlow: Flow<String> = dataStore.data.map { preferences ->
-        preferences[Keys.APP_THEME_MODE] ?: AppThemeMode.FOLLOW_SYSTEM
+        preferences[Keys.APP_THEME_MODE] ?: AppThemeMode.DARK
     }
 
     val playerThemePreferenceFlow: Flow<String> = dataStore.data.map { preferences ->

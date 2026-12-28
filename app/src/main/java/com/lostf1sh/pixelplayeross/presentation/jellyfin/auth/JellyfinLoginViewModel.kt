@@ -43,18 +43,9 @@ class JellyfinLoginViewModel @Inject constructor(
     val state: StateFlow<JellyfinLoginState> = _state.asStateFlow()
 
     fun login(serverUrl: String, username: String, password: String) {
-        if (_state.value is JellyfinLoginState.Loading) return
-
-        viewModelScope.launch {
-            _state.value = JellyfinLoginState.Loading
-
-            val result = repository.login(serverUrl, username, password)
-
-            _state.value = result.fold(
-                onSuccess = { loggedInUser -> stateAfterLogin(loggedInUser) },
-                onFailure = { JellyfinLoginState.Error(it.message ?: "Login failed") }
-            )
-        }
+        _state.value = JellyfinLoginState.Error(
+            "Jellyfin is unavailable in this offline-player build."
+        )
     }
 
     /**

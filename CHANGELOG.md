@@ -4,6 +4,15 @@ All notable changes to PixelPlayerOSS will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Open the app directly to Library and remove the primary bottom navigation and Home launch-tab selector.
+- Use list presentation for Library albums and playlists, with Search, Settings, and More actions in the Library header.
+- Default new installs to a solid charcoal dark theme with a soft-purple accent; light and system themes remain selectable.
+- Restrict Library browsing to on-device/offline music and disable automatic Navidrome/Jellyfin sync, LRCLIB lyric fetching, and Deezer artist-image lookups. Embedded/local lyrics and local folder artwork remain available.
+
+### Removed
+- Remove Equalizer from navigation and Settings, plus online account/download controls from the main Settings and Library UI.
+
 ### Fixed
 - Navidrome/Subsonic (including Gonic) and Jellyfin covers no longer hold up other artwork while a slow server answers. A cover download kept one of the threads that decode every image in the app until the server replied, even after its list item had scrolled away, so a burst of slow covers left the rest of the library on placeholders. Downloads now run off those threads and stop as soon as their cover leaves the screen, and a cover shown in several places at once is downloaded once instead of once per place ([#118](https://github.com/PixelPlayerHQ/PixelPlayerOSS/issues/118)).
 

@@ -12,14 +12,8 @@ class MusicBrainzRepository @Inject constructor(
     private val api: MusicBrainzApiService,
     private val musicDao: MusicDao
 ) {
-    suspend fun search(song: Song): List<MusicBrainzMatch> = withContext(Dispatchers.IO) {
-        api.searchRecording(
-            title = song.title,
-            artist = song.displayArtist,
-            album = song.album,
-            durationMs = song.duration.takeIf { it > 0L }
-        )
-    }
+    // Online MusicBrainz lookup is intentionally disabled in the offline-player build.
+    suspend fun search(song: Song): List<MusicBrainzMatch> = emptyList()
 
     suspend fun apply(song: Song, match: MusicBrainzMatch) = withContext(Dispatchers.IO) {
         val songId = song.id.toLongOrNull()

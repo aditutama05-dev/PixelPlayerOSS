@@ -76,10 +76,6 @@ sealed class Screen(val route: String) {
     object DelimiterConfig : Screen("delimiter_config")
     object WordDelimiterConfig : Screen("word_delimiter_config")
     object ExcludedDirectories : Screen("excluded_directories")
-    object Equalizer : Screen("equalizer?highlightKey={highlightKey}") {
-        fun createRoute(highlightKey: String? = null) =
-            if (highlightKey != null) "equalizer?highlightKey=$highlightKey" else "equalizer"
-    }
     object DeviceCapabilities : Screen("device_capabilities?highlightKey={highlightKey}") {
         fun createRoute(highlightKey: String? = null) =
             if (highlightKey != null) "device_capabilities?highlightKey=$highlightKey" else "device_capabilities"

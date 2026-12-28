@@ -666,7 +666,7 @@ class MusicRepositoryImpl @Inject constructor(
             emit(searchPlaylists(query).map { SearchResultItem.PlaylistItem(it) })
         }
 
-        return when (filterType) {
+        val results = when (filterType) {
             SearchFilterType.ALL -> combine(songs(), albums(), artists(), playlists()) { songs, albums, artists, playlists ->
                 buildList {
                     addAll(songs)
@@ -680,6 +680,20 @@ class MusicRepositoryImpl @Inject constructor(
             SearchFilterType.ARTISTS -> artists()
             SearchFilterType.PLAYLISTS -> playlists()
             SearchFilterType.LYRICS -> searchSongsByLyrics(query)
+        }
+
+        // Remote server rows use negative IDs. Search must match the offline-only Library
+        // and never surface an item that requires a Navidrome/Jellyfin connection.
+        return results.map { items ->
+            items.filter { item ->
+                when (item) {
+                    is SearchResultItem.SongItem ->
+                        item.song.id.toLongOrNull()?.let { it > 0L } == true
+                    is SearchResultItem.AlbumItem -> item.album.id > 0L
+                    is SearchResultItem.ArtistItem -> item.artist.id > 0L
+                    is SearchResultItem.PlaylistItem -> true
+                }
+            }
         }.flowOn(Dispatchers.Default)
     }
 

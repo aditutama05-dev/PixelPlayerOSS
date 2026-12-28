@@ -224,31 +224,6 @@ object SettingsRegistry {
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("duplicate", "cleanup", "copies", "same song")
             ),
-            SettingSpec(
-                id = "library_external_lyrics",
-                itemKey = "item_library_external_lyrics",
-                titleRes = R.string.setcat_external_lyrics_title,
-                subtitleRes = R.string.setcat_external_lyrics_subtitle,
-                category = SettingsCategory.LIBRARY,
-                subscreenRoute = Screen.SettingsCategory.createRoute("library"),
-                type = SettingType.SWITCH,
-                keywordsStatic = listOf("lrclib", "online lyrics", "fetch", "internet", "download lyrics"),
-                getValue = { it.externalLyricsEnabled },
-                onToggle = { viewModel, checked -> viewModel.setExternalLyricsEnabled(checked) }
-            ),
-            SettingSpec(
-                id = "library_external_artist_images",
-                itemKey = "item_library_external_artist_images",
-                titleRes = R.string.setcat_external_artist_images_title,
-                subtitleRes = R.string.setcat_external_artist_images_subtitle,
-                category = SettingsCategory.LIBRARY,
-                subscreenRoute = Screen.SettingsCategory.createRoute("library"),
-                type = SettingType.SWITCH,
-                keywordsStatic = listOf("deezer", "artist image", "artwork", "photos", "pictures"),
-                getValue = { it.externalArtistImagesEnabled },
-                onToggle = { viewModel, checked -> viewModel.setExternalArtistImagesEnabled(checked) }
-            ),
-
             // --- LYRICS SUBSCREEN (grouped under Playback) ---
             SettingSpec(
                 id = "playback_lyrics_subscreen",
@@ -324,7 +299,7 @@ object SettingsRegistry {
                 category = SettingsCategory.PLAYBACK,
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("lyrics source", "embedded", "online", "priority", "lrc", "lrclib")
+                keywordsStatic = listOf("lyrics source", "embedded", "local", "priority", "lrc")
             ),
             SettingSpec(
                 id = "lyrics_reset_imported",
@@ -335,41 +310,6 @@ object SettingsRegistry {
                 subscreenRoute = Screen.LyricsSettings.createRoute(),
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("reset lyrics", "imported lyrics", "clear", "remove", "delete lyrics")
-            ),
-
-            // --- ACCOUNTS (grouped under Library) ---
-            SettingSpec(
-                id = "accounts_hub",
-                itemKey = "item_accounts_hub",
-                titleRes = R.string.settings_accounts_row_title,
-                subtitleRes = R.string.settings_accounts_row_subtitle,
-                category = SettingsCategory.LIBRARY,
-                subscreenRoute = Screen.Accounts.createRoute(),
-                type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf(
-                    "accounts", "navidrome", "jellyfin", "subsonic", "streaming",
-                    "server", "login", "favorites", "favourites", "sync"
-                )
-            ),
-            SettingSpec(
-                id = "cloud_downloads",
-                itemKey = "item_cloud_downloads",
-                titleRes = R.string.cloud_downloads_title,
-                subtitleRes = R.string.cloud_downloads_settings_subtitle,
-                category = SettingsCategory.LIBRARY,
-                subscreenRoute = Screen.CloudDownloads.route,
-                type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("downloads", "offline", "cloud", "storage", "navidrome", "jellyfin")
-            ),
-            SettingSpec(
-                id = "accounts_listenbrainz",
-                itemKey = "item_accounts_listenbrainz",
-                titleRes = R.string.accounts_listenbrainz_title,
-                subtitleStatic = "Scrobble your listens to ListenBrainz",
-                category = SettingsCategory.LIBRARY,
-                subscreenRoute = Screen.Accounts.createRoute(),
-                type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("scrobble", "scrobbling", "listens", "maloja", "last.fm", "history")
             ),
 
             // --- APPEARANCE CATEGORY ---
@@ -937,17 +877,7 @@ object SettingsRegistry {
                 keywordsStatic = listOf("crash", "test", "diagnostics", "debug")
             ),
 
-            // --- EQUALIZER & DEVICE ---
-            SettingSpec(
-                id = "equalizer_main",
-                itemKey = "item_equalizer_main",
-                titleRes = R.string.settings_category_equalizer_title,
-                subtitleRes = R.string.settings_category_equalizer_subtitle,
-                category = SettingsCategory.EQUALIZER,
-                subscreenRoute = Screen.Equalizer.createRoute(),
-                type = SettingType.NAVIGABLE_CARD,
-                keywordsStatic = listOf("equalizer", "eq", "bass", "treble", "bands", "frequencies")
-            ),
+            // --- DEVICE ---
             SettingSpec(
                 id = "device_capabilities",
                 itemKey = "item_device_capabilities",

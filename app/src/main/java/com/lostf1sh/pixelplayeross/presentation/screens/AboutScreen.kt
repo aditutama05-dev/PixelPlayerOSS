@@ -193,13 +193,6 @@ fun AboutScreen(
             icon = painterResource(R.drawable.fdroid),
             onClick = { openUrl(context, FDroidUrl) },
         ),
-        ProjectLink(
-            id = "licenses",
-            title = stringResource(R.string.about_licenses_title),
-            subtitle = stringResource(R.string.about_licenses_subtitle),
-            icon = rememberVectorPainter(Icons.Rounded.Balance),
-            onClick = { navController.navigateSafely(Screen.Licenses.route) },
-        ),
     )
 
     val transitionState = remember { MutableTransitionState(false) }
@@ -596,7 +589,6 @@ private fun AboutSupportCard(
                 listOf(
                     stringResource(R.string.about_support_chip_foss),
                     stringResource(R.string.about_support_chip_ci),
-                    stringResource(R.string.about_support_chip_streaming),
                 ).forEach { label ->
                     Surface(
                         shape = AbsoluteSmoothCornerShape(16.dp, 60),
