@@ -285,12 +285,8 @@ val PlayerSheetCollapsedCornerRadius = 32.dp
 private const val ENABLE_FOLDERS_SOURCE_TOGGLE = true
 private const val ENABLE_FOLDERS_STORAGE_FILTER = false
 
-/** Tabs whose header shows the quick source filter (all / cloud / on-device). */
-private fun LibraryTabId.hasStorageFilterButton(): Boolean = when (this) {
-    LibraryTabId.SONGS, LibraryTabId.ALBUMS, LibraryTabId.ARTISTS, LibraryTabId.LIKED -> true
-    LibraryTabId.FOLDERS -> ENABLE_FOLDERS_STORAGE_FILTER
-    LibraryTabId.PLAYLISTS, LibraryTabId.GENRES -> false
-}
+/** This offline-first Library only displays music stored on the device. */
+private fun LibraryTabId.hasStorageFilterButton(): Boolean = false
 
 private const val FOLDER_NAVIGATION_ROOT_KEY = "__folder_root__"
 private const val FOLDER_NAVIGATION_FORWARD = 1
@@ -320,7 +316,6 @@ private data class LibraryScreenPlayerProjection(
     val isLoadingLibraryCategories: Boolean = true,
     val isSyncingLibrary: Boolean = false,
     val isLoadingInitialSongs: Boolean = true,
-    val hideLocalMedia: Boolean = false
 )
 
 private fun PlayerUiState.toLibraryScreenProjection(): LibraryScreenPlayerProjection =
@@ -329,7 +324,7 @@ private fun PlayerUiState.toLibraryScreenProjection(): LibraryScreenPlayerProjec
         folderSourceRootPath = folderSourceRootPath,
         folderSource = folderSource,
         isFoldersPlaylistView = isFoldersPlaylistView,
-        currentStorageFilter = currentStorageFilter,
+        currentStorageFilter = StorageFilter.OFFLINE,
         currentSongSortOption = currentSongSortOption,
         currentAlbumSortOption = currentAlbumSortOption,
         currentArtistSortOption = currentArtistSortOption,
@@ -343,7 +338,6 @@ private fun PlayerUiState.toLibraryScreenProjection(): LibraryScreenPlayerProjec
         isLoadingLibraryCategories = isLoadingLibraryCategories,
         isSyncingLibrary = isSyncingLibrary,
         isLoadingInitialSongs = isLoadingInitialSongs,
-        hideLocalMedia = hideLocalMedia
     )
 
 @RequiresApi(Build.VERSION_CODES.R)
