@@ -833,7 +833,7 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(initialValue = SidebarShortcutKeys.DEFAULT)
             AppSidebarDrawer(
                 drawerState = drawerState,
-                selectedRoute = currentRoute ?: Screen.Home.route,
+                selectedRoute = currentRoute ?: Screen.Library.route,
                 enabledShortcuts = sidebarShortcuts,
                 onShortcutsChanged = { shortcuts ->
                     scope.launch { userPreferencesRepository.setSidebarShortcuts(shortcuts) }
@@ -849,11 +849,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     when (destination) {
-                        DrawerDestination.Home -> navController.navigateSafely(Screen.Home.route) {
-                            popUpTo(Screen.Home.route) { inclusive = true }
-                        }
                         DrawerDestination.Stats -> navController.navigateSafely(Screen.Stats.route)
-                        DrawerDestination.Equalizer -> navController.navigateSafely(Screen.Equalizer.route)
                         DrawerDestination.Bookmarks -> navController.navigateSafely(Screen.AudioBookmarks.route)
                         DrawerDestination.Settings -> navController.navigateSafely(Screen.Settings.route)
                     }
