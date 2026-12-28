@@ -62,7 +62,6 @@ import com.lostf1sh.pixelplayeross.presentation.screens.StatsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.DuplicateSongsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.SettingsScreen
 import com.lostf1sh.pixelplayeross.presentation.screens.SettingsCategoryScreen
-import com.lostf1sh.pixelplayeross.presentation.screens.EqualizerScreen
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.PlayerViewModel
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.PlaylistViewModel
 import com.lostf1sh.pixelplayeross.presentation.viewmodel.RecapViewModel
@@ -622,21 +621,6 @@ fun AppNavigation(
                             navController.popBackStack(Screen.ExcludedDirectories.route, inclusive = true)
                         },
                         isMiniplayerVisible = isMiniplayerVisible
-                    )
-                }
-            }
-            composable(
-                route = Screen.Equalizer.route,
-                arguments = listOf(navArgument("highlightKey") { type = NavType.StringType; nullable = true; defaultValue = null }),
-                enterTransition = { enterTransition() },
-                exitTransition = { exitTransition() },
-                popEnterTransition = { popEnterTransition() },
-                popExitTransition = { popExitTransition() },
-            ) {
-                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
-                    EqualizerScreen(
-                        navController = navController,
-                        playerViewModel = playerViewModel
                     )
                 }
             }
