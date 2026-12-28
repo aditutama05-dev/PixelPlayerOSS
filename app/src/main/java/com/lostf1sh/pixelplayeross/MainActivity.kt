@@ -722,7 +722,6 @@ class MainActivity : ComponentActivity() {
                 Screen.Experimental.route,
                 Screen.LyricsSettings.route,
                 Screen.ArtistSettings.route,
-                Screen.Equalizer.route,
                 Screen.SettingsCategory.route,
                 Screen.DelimiterConfig.route,
                 Screen.PaletteStyle.route,
