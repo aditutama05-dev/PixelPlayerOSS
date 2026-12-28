@@ -218,8 +218,9 @@ class LyricsRepositoryImpl @Inject constructor(
 
     private val gson = Gson()
 
-    private suspend fun isExternalLyricsEnabled(): Boolean =
-        userPreferencesRepository.externalLyricsEnabledFlow.first()
+    // This build is local/offline-first: retain embedded and on-device LRC lyrics,
+    // but never issue LRCLIB requests even when an older preference enabled online lyrics.
+    private suspend fun isExternalLyricsEnabled(): Boolean = false
 
     /**
      * Executes multiple remote search strategies in parallel and returns the first non-empty result set.
